@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Web App</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #74ebd5, #acb6e5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .todo-container {
+      background: white;
+      padding: 25px;
+      width: 400px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid gray;
+      font-size: 16px;
+    }
+
+    button {
+      background: black;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+
+    button:hover {
+      background: green;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f4f4f4;
+      margin: 10px 0;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      background: lightgreen;
+    }
+
+    .task-actions {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .task-actions button {
+      width: 30%;
+      font-size: 14px;
+      padding: 6px;
+    }
+
+    .date-time {
+      font-size: 14px;
+      color: gray;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="todo-container">
+    <h2>✅ To-Do Web App</h2>
+
+    <!-- Task Input -->
+    <input type="text" id="taskInput" placeholder="Enter your task...">
+
+    <!-- Date and Time Input -->
+    <input type="datetime-local" id="taskDateTime">
+
+    <!-- Add Button -->
+    <button onclick="addTask()">Add Task</button>
+
+    <!-- Task List -->
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    let taskList = document.getElementById("taskList");
+
+    // Add Task Function
+    function addTask() {
+      let taskText = document.getElementById("taskInput").value;
+      let taskDateTime = document.getElementById("taskDateTime").value;
+
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      // Create List Item
+      let li = document.createElement("li");
+
+      li.innerHTML = `
+        <strong>${taskText}</strong>
+        <span class="date-time">📅 ${taskDateTime ? taskDateTime : "No date set"}</span>
+
+        <div class="task-actions">
+          <button onclick="completeTask(this)">Done</button>
+          <button onclick="editTask(this)">Edit</button>
+          <button onclick="deleteTask(this)">Delete</button>
+        </div>
+      `;
+
+      taskList.appendChild(li);
+
+      // Clear Inputs
+      document.getElementById("taskInput").value = "";
+      document.getElementById("taskDateTime").value = "";
+    }
+
+    // Mark Task Completed
+    function completeTask(button) {
+      let taskItem = button.parentElement.parentElement;
+      taskItem.classList.toggle("completed");
+    }
+
+    // Edit Task
+    function editTask(button) {
+      let taskItem = button.parentElement.parentElement;
+      let taskName = taskItem.querySelector("strong");
+
+      let newTask = prompt("Edit your task:", taskName.innerText);
+
+      if (newTask !== null && newTask !== "") {
+        taskName.innerText = newTask;
+      }
+    }
+
+    // Delete Task
+    function deleteTask(button) {
+      let taskItem = button.parentElement.parentElement;
+      taskItem.remove();
+    }
+  </script>
+
+</body>
+</html>
